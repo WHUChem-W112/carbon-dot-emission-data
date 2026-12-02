@@ -1,0 +1,1 @@
+以 SI 数据包目录为参数，运行 `python 09_模型敏感性/rebuild_blocks.py .` 重建分通道矩阵，再运行 `python 09_模型敏感性/sensitivity.py .` 复算模型。`literature_carbon_inputs.jsonl` 与 `laboratory_carbon_inputs.jsonl` 保存按材料角色划分的摩尔量、碳原子数和结构描述。`metrics.csv` 提供表 S11–S12 的指标，`formulation_predictions.csv` 为逐配方预测。分波段指标及代表性扫描半高全宽亦随包提供。

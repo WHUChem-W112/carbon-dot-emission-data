@@ -1,0 +1,41 @@
+{
+  "current_records": 1096,
+  "reference_records": 423,
+  "descriptor_columns": [
+    "C_fraction",
+    "N_fraction",
+    "O_fraction",
+    "S_fraction",
+    "P_fraction",
+    "B_fraction",
+    "halogen_fraction",
+    "metal_fraction",
+    "carbon_feedstock_count",
+    "mean_heavy_atoms",
+    "mean_ring_count",
+    "mean_aromatic_ring_count",
+    "mean_heteroatom_fraction",
+    "mean_tpsa",
+    "mean_fraction_csp3",
+    "mean_conjugated_bond_fraction"
+  ],
+  "representation": "Elemental composition and carbon-feedstock structure descriptors; reference rows reconstructed from recorded relative precursor inputs.",
+  "pca_explained_variance_ratio": [
+    0.2681291121776187,
+    0.16800711084247646
+  ],
+  "central_98pct_rule": "Remove points outside the 1st–99th percentile interval of both PC1 and PC2 within each dataset.",
+  "convex_hull_area_pc1_pc2": {
+    "current_dataset": 123.99426233775174,
+    "controlled_reference": 12.688910797545153
+  },
+  "central_98pct_convex_hull_area_pc1_pc2": {
+    "current_dataset": 40.27469078775531,
+    "controlled_reference": 4.231365403076632
+  },
+  "central_98pct_controlled_reference_branch_hull_areas": [
+    2.0994554314791145,
+    2.131909971597517
+  ],
+  "central_98pct_convex_hull_area_ratio_current_to_reference": 9.518131135276459
+}

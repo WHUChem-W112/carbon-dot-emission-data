@@ -1,0 +1,8 @@
+{
+  "pairs": 1009,
+  "repeated_pairs": 76,
+  "repeated_rows": 163,
+  "all_X_identical_pairs": 51,
+  "any_same_X_different_Y_pairs": 33,
+  "any_different_Y_pairs": 42
+}

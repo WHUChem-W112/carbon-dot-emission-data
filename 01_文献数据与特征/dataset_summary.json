@@ -1,0 +1,12 @@
+{
+  "records": 1096,
+  "source_papers": 778,
+  "paper_sample_pairs": 1009,
+  "target_column": "target_nm",
+  "target_min_nm": 326.0,
+  "target_max_nm": 1091.0,
+  "model_input_columns": 183,
+  "diagnostic_columns_excluded": 18,
+  "training_table_sha256": "708e7b3c678fe2d91a2c2b027bdca4ffa3f318bee7ef4ed23d41f4f7f3053b3f",
+  "feature_spec_sha256": "6d0addb7c160cd07dd45d417944979c181d9b7fd91c2a94f68e766ce69125a2e"
+}

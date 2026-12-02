@@ -1,0 +1,184 @@
+column_name,group,definition_cn,unit,missing_policy,generated_by,order_in_model
+temperature_c,合成条件,合成温度（原文报告的加热温度，K 换算为 ℃）,℃,未报告留空（NaN），不按 0 填充；树模型按缺失处理；同时给出 missing_temperature_c 指示,scripts/build_entity_set_matrix.py features_for(),1
+time_h,合成条件,合成时间（原文报告的加热时长，min/s 换算为 h）,h,未报告留空（NaN），不按 0 填充；树模型按缺失处理,scripts/build_entity_set_matrix.py features_for(),2
+power_w,合成条件,微波等路线的报告功率,W,未报告留空（NaN），不按 0 填充；树模型按缺失处理,scripts/build_entity_set_matrix.py features_for(),3
+post_treatment_step_count,合成条件,原文报告的后处理步骤数（透析/离心/冻干等）,步,无报告步骤时为 0,scripts/build_entity_set_matrix.py features_for(),4
+method_hydrothermal,合成条件,合成方法为水热（one-hot）,0/1,不适用（恒有值）,scripts/build_entity_set_matrix.py features_for(),5
+method_solvothermal,合成条件,合成方法为溶剂热（one-hot）,0/1,不适用（恒有值）,scripts/build_entity_set_matrix.py features_for(),6
+method_microwave,合成条件,合成方法为微波（one-hot）,0/1,不适用（恒有值）,scripts/build_entity_set_matrix.py features_for(),7
+method_pyrolysis,合成条件,合成方法为热解（one-hot）,0/1,不适用（恒有值）,scripts/build_entity_set_matrix.py features_for(),8
+method_reflux,合成条件,合成方法为回流（one-hot）,0/1,不适用（恒有值）,scripts/build_entity_set_matrix.py features_for(),9
+method_other,合成条件,合成方法为其他（原文明确但不在类别表）（one-hot）,0/1,不适用（恒有值）,scripts/build_entity_set_matrix.py features_for(),10
+method_unresolved,合成条件,原文报告了方法但无法归入类别表（值为 1 时其余方法列均为 0）,0/1,不适用（恒有值）,scripts/build_entity_set_matrix.py features_for(),11
+missing_temperature_c,缺失指示,原文未报告合成温度的指示列（1=未报告）,0/1,不适用（恒有值）,scripts/build_entity_set_matrix.py features_for(),12
+missing_time_h,缺失指示,原文未报告合成时间的指示列（1=未报告）,0/1,不适用（恒有值）,scripts/build_entity_set_matrix.py features_for(),13
+struct_atom_fraction_Ag,元素组成,投料含计小分子中元素 Ag 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),14
+struct_atom_fraction_Al,元素组成,投料含计小分子中元素 Al 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),15
+struct_atom_fraction_B,元素组成,投料含计小分子中元素 B 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),16
+struct_atom_fraction_Br,元素组成,投料含计小分子中元素 Br 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),17
+struct_atom_fraction_C,元素组成,投料含计小分子中元素 C 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),18
+struct_atom_fraction_Ca,元素组成,投料含计小分子中元素 Ca 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),19
+struct_atom_fraction_Ce,元素组成,投料含计小分子中元素 Ce 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),20
+struct_atom_fraction_Cl,元素组成,投料含计小分子中元素 Cl 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),21
+struct_atom_fraction_Co,元素组成,投料含计小分子中元素 Co 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),22
+struct_atom_fraction_Cu,元素组成,投料含计小分子中元素 Cu 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),23
+struct_atom_fraction_Er,元素组成,投料含计小分子中元素 Er 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),24
+struct_atom_fraction_Eu,元素组成,投料含计小分子中元素 Eu 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),25
+struct_atom_fraction_F,元素组成,投料含计小分子中元素 F 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),26
+struct_atom_fraction_Fe,元素组成,投料含计小分子中元素 Fe 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),27
+struct_atom_fraction_Gd,元素组成,投料含计小分子中元素 Gd 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),28
+struct_atom_fraction_H,元素组成,投料含计小分子中元素 H 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),29
+struct_atom_fraction_I,元素组成,投料含计小分子中元素 I 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),30
+struct_atom_fraction_K,元素组成,投料含计小分子中元素 K 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),31
+struct_atom_fraction_La,元素组成,投料含计小分子中元素 La 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),32
+struct_atom_fraction_Mn,元素组成,投料含计小分子中元素 Mn 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),33
+struct_atom_fraction_Mo,元素组成,投料含计小分子中元素 Mo 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),34
+struct_atom_fraction_N,元素组成,投料含计小分子中元素 N 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),35
+struct_atom_fraction_Na,元素组成,投料含计小分子中元素 Na 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),36
+struct_atom_fraction_Ni,元素组成,投料含计小分子中元素 Ni 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),37
+struct_atom_fraction_O,元素组成,投料含计小分子中元素 O 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),38
+struct_atom_fraction_P,元素组成,投料含计小分子中元素 P 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),39
+struct_atom_fraction_Pd,元素组成,投料含计小分子中元素 Pd 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),40
+struct_atom_fraction_S,元素组成,投料含计小分子中元素 S 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),41
+struct_atom_fraction_Se,元素组成,投料含计小分子中元素 Se 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),42
+struct_atom_fraction_Si,元素组成,投料含计小分子中元素 Si 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),43
+struct_atom_fraction_Tb,元素组成,投料含计小分子中元素 Tb 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),44
+struct_atom_fraction_Zn,元素组成,投料含计小分子中元素 Zn 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),45
+struct_atom_fraction_Zr,元素组成,投料含计小分子中元素 Zr 的原子分数（全投料元素原子总量归一）,分数（每行合计≈1）,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),46
+struct_fg_density_carboxyl,官能团密度,投料分子中羧基的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),47
+struct_fg_density_hydroxyl,官能团密度,投料分子中羟基（醇/酚）的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),48
+struct_fg_density_phenolic_hydroxyl,官能团密度,投料分子中酚羟基的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),49
+struct_fg_density_primary_amine,官能团密度,投料分子中伯胺的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),50
+struct_fg_density_secondary_amine,官能团密度,投料分子中仲胺的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),51
+struct_fg_density_tertiary_amine,官能团密度,投料分子中叔胺的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),52
+struct_fg_density_quaternary_ammonium,官能团密度,投料分子中季铵的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),53
+struct_fg_density_amide,官能团密度,投料分子中酰胺的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),54
+struct_fg_density_imide,官能团密度,投料分子中酰亚胺的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),55
+struct_fg_density_aldehyde,官能团密度,投料分子中醛基的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),56
+struct_fg_density_ketone,官能团密度,投料分子中酮基的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),57
+struct_fg_density_ester,官能团密度,投料分子中酯基的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),58
+struct_fg_density_ether,官能团密度,投料分子中醚键的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),59
+struct_fg_density_thiol,官能团密度,投料分子中巯基的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),60
+struct_fg_density_thioether,官能团密度,投料分子中硫醚的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),61
+struct_fg_density_sulfoxide_or_sulfone,官能团密度,投料分子中亚砜/砜的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),62
+struct_fg_density_sulfonic_acid_or_sulfonate,官能团密度,投料分子中磺酸/磺酸盐的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),63
+struct_fg_density_phosphate_or_phosphonate,官能团密度,投料分子中磷酸/膦酸（酯）的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),64
+struct_fg_density_nitrile,官能团密度,投料分子中腈基的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),65
+struct_fg_density_nitro,官能团密度,投料分子中硝基的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),66
+struct_fg_density_halogen,官能团密度,投料分子中卤素的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),67
+struct_fg_density_boronic_acid_or_boronate,官能团密度,投料分子中硼酸/硼酸酯的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),68
+struct_fg_density_urea_or_thiourea,官能团密度,投料分子中尿素/硫脲的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),69
+struct_fg_density_aromatic_ring,官能团密度,投料分子中芳香环的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),70
+struct_fg_density_heteroaromatic_ring,官能团密度,投料分子中杂芳香环的摩尔密度：Σ(投料摩尔×分子内该基团数)/投料总摩尔,mol 基团/mol 投料,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),71
+struct_log10_total_atom_moles,碳源结构汇总,投料总原子摩尔数的 log10,log10(mol),缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),72
+struct_carbon_mole_share,碳源结构汇总,含碳投料摩尔占全部投料摩尔的比例,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),73
+struct_carbon_feedstock_count,碳源结构汇总,含碳投料条目数,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),74
+struct_carbon_mean_heavy_atoms,碳源分子描述符,分子级描述符「重原子数」在碳源投料（碳原子摩尔加权）下的均值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),75
+struct_carbon_std_heavy_atoms,碳源分子描述符,分子级描述符「重原子数」在碳源投料（碳原子摩尔加权）下的标准差,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),76
+struct_carbon_max_heavy_atoms,碳源分子描述符,分子级描述符「重原子数」在碳源投料（碳原子摩尔加权）下的最大值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),77
+struct_carbon_mean_ring_count,碳源分子描述符,分子级描述符「环数（RDKit CalcNumRings）」在碳源投料（碳原子摩尔加权）下的均值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),78
+struct_carbon_std_ring_count,碳源分子描述符,分子级描述符「环数（RDKit CalcNumRings）」在碳源投料（碳原子摩尔加权）下的标准差,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),79
+struct_carbon_max_ring_count,碳源分子描述符,分子级描述符「环数（RDKit CalcNumRings）」在碳源投料（碳原子摩尔加权）下的最大值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),80
+struct_carbon_mean_aromatic_ring_count,碳源分子描述符,分子级描述符「芳香环数」在碳源投料（碳原子摩尔加权）下的均值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),81
+struct_carbon_std_aromatic_ring_count,碳源分子描述符,分子级描述符「芳香环数」在碳源投料（碳原子摩尔加权）下的标准差,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),82
+struct_carbon_max_aromatic_ring_count,碳源分子描述符,分子级描述符「芳香环数」在碳源投料（碳原子摩尔加权）下的最大值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),83
+struct_carbon_mean_aromatic_atom_count,碳源分子描述符,分子级描述符「芳香原子数」在碳源投料（碳原子摩尔加权）下的均值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),84
+struct_carbon_std_aromatic_atom_count,碳源分子描述符,分子级描述符「芳香原子数」在碳源投料（碳原子摩尔加权）下的标准差,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),85
+struct_carbon_max_aromatic_atom_count,碳源分子描述符,分子级描述符「芳香原子数」在碳源投料（碳原子摩尔加权）下的最大值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),86
+struct_carbon_mean_aromatic_atom_fraction,碳源分子描述符,分子级描述符「芳香原子占重原子比例」在碳源投料（碳原子摩尔加权）下的均值,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),87
+struct_carbon_std_aromatic_atom_fraction,碳源分子描述符,分子级描述符「芳香原子占重原子比例」在碳源投料（碳原子摩尔加权）下的标准差,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),88
+struct_carbon_max_aromatic_atom_fraction,碳源分子描述符,分子级描述符「芳香原子占重原子比例」在碳源投料（碳原子摩尔加权）下的最大值,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),89
+struct_carbon_mean_aromatic_carbon_fraction,碳源分子描述符,分子级描述符「芳香原子占碳原子比例」在碳源投料（碳原子摩尔加权）下的均值,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),90
+struct_carbon_std_aromatic_carbon_fraction,碳源分子描述符,分子级描述符「芳香原子占碳原子比例」在碳源投料（碳原子摩尔加权）下的标准差,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),91
+struct_carbon_max_aromatic_carbon_fraction,碳源分子描述符,分子级描述符「芳香原子占碳原子比例」在碳源投料（碳原子摩尔加权）下的最大值,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),92
+struct_carbon_mean_aromatic_n_count,碳源分子描述符,分子级描述符「芳香氮原子数」在碳源投料（碳原子摩尔加权）下的均值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),93
+struct_carbon_std_aromatic_n_count,碳源分子描述符,分子级描述符「芳香氮原子数」在碳源投料（碳原子摩尔加权）下的标准差,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),94
+struct_carbon_max_aromatic_n_count,碳源分子描述符,分子级描述符「芳香氮原子数」在碳源投料（碳原子摩尔加权）下的最大值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),95
+struct_carbon_mean_fraction_csp3,碳源分子描述符,分子级描述符「sp³ 碳比例（RDKit CalcFractionCSP3）」在碳源投料（碳原子摩尔加权）下的均值,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),96
+struct_carbon_std_fraction_csp3,碳源分子描述符,分子级描述符「sp³ 碳比例（RDKit CalcFractionCSP3）」在碳源投料（碳原子摩尔加权）下的标准差,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),97
+struct_carbon_max_fraction_csp3,碳源分子描述符,分子级描述符「sp³ 碳比例（RDKit CalcFractionCSP3）」在碳源投料（碳原子摩尔加权）下的最大值,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),98
+struct_carbon_mean_heteroatom_fraction,碳源分子描述符,分子级描述符「杂原子占重原子比例」在碳源投料（碳原子摩尔加权）下的均值,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),99
+struct_carbon_std_heteroatom_fraction,碳源分子描述符,分子级描述符「杂原子占重原子比例」在碳源投料（碳原子摩尔加权）下的标准差,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),100
+struct_carbon_max_heteroatom_fraction,碳源分子描述符,分子级描述符「杂原子占重原子比例」在碳源投料（碳原子摩尔加权）下的最大值,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),101
+struct_carbon_mean_hbd,碳源分子描述符,分子级描述符「氢键供体数（Lipinski）」在碳源投料（碳原子摩尔加权）下的均值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),102
+struct_carbon_std_hbd,碳源分子描述符,分子级描述符「氢键供体数（Lipinski）」在碳源投料（碳原子摩尔加权）下的标准差,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),103
+struct_carbon_max_hbd,碳源分子描述符,分子级描述符「氢键供体数（Lipinski）」在碳源投料（碳原子摩尔加权）下的最大值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),104
+struct_carbon_mean_hba,碳源分子描述符,分子级描述符「氢键受体数（Lipinski）」在碳源投料（碳原子摩尔加权）下的均值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),105
+struct_carbon_std_hba,碳源分子描述符,分子级描述符「氢键受体数（Lipinski）」在碳源投料（碳原子摩尔加权）下的标准差,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),106
+struct_carbon_max_hba,碳源分子描述符,分子级描述符「氢键受体数（Lipinski）」在碳源投料（碳原子摩尔加权）下的最大值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),107
+struct_carbon_mean_tpsa,碳源分子描述符,分子级描述符「拓扑极性表面积（RDKit CalcTPSA）」在碳源投料（碳原子摩尔加权）下的均值,Å²,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),108
+struct_carbon_std_tpsa,碳源分子描述符,分子级描述符「拓扑极性表面积（RDKit CalcTPSA）」在碳源投料（碳原子摩尔加权）下的标准差,Å²,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),109
+struct_carbon_max_tpsa,碳源分子描述符,分子级描述符「拓扑极性表面积（RDKit CalcTPSA）」在碳源投料（碳原子摩尔加权）下的最大值,Å²,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),110
+struct_carbon_mean_rotatable_bonds,碳源分子描述符,分子级描述符「可旋转键数（RDKit）」在碳源投料（碳原子摩尔加权）下的均值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),111
+struct_carbon_std_rotatable_bonds,碳源分子描述符,分子级描述符「可旋转键数（RDKit）」在碳源投料（碳原子摩尔加权）下的标准差,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),112
+struct_carbon_max_rotatable_bonds,碳源分子描述符,分子级描述符「可旋转键数（RDKit）」在碳源投料（碳原子摩尔加权）下的最大值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),113
+struct_carbon_mean_conjugated_bond_count,碳源分子描述符,分子级描述符「共轭键数」在碳源投料（碳原子摩尔加权）下的均值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),114
+struct_carbon_std_conjugated_bond_count,碳源分子描述符,分子级描述符「共轭键数」在碳源投料（碳原子摩尔加权）下的标准差,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),115
+struct_carbon_max_conjugated_bond_count,碳源分子描述符,分子级描述符「共轭键数」在碳源投料（碳原子摩尔加权）下的最大值,个,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),116
+struct_carbon_mean_conjugated_bond_fraction,碳源分子描述符,分子级描述符「共轭键占全部键比例」在碳源投料（碳原子摩尔加权）下的均值,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),117
+struct_carbon_std_conjugated_bond_fraction,碳源分子描述符,分子级描述符「共轭键占全部键比例」在碳源投料（碳原子摩尔加权）下的标准差,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),118
+struct_carbon_max_conjugated_bond_fraction,碳源分子描述符,分子级描述符「共轭键占全部键比例」在碳源投料（碳原子摩尔加权）下的最大值,比例,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),119
+struct_carbon_morgan_0,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 0 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),120
+struct_carbon_morgan_1,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 1 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),121
+struct_carbon_morgan_2,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 2 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),122
+struct_carbon_morgan_3,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 3 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),123
+struct_carbon_morgan_4,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 4 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),124
+struct_carbon_morgan_5,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 5 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),125
+struct_carbon_morgan_6,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 6 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),126
+struct_carbon_morgan_7,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 7 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),127
+struct_carbon_morgan_8,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 8 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),128
+struct_carbon_morgan_9,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 9 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),129
+struct_carbon_morgan_10,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 10 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),130
+struct_carbon_morgan_11,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 11 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),131
+struct_carbon_morgan_12,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 12 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),132
+struct_carbon_morgan_13,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 13 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),133
+struct_carbon_morgan_14,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 14 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),134
+struct_carbon_morgan_15,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 15 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),135
+struct_carbon_morgan_16,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 16 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),136
+struct_carbon_morgan_17,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 17 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),137
+struct_carbon_morgan_18,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 18 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),138
+struct_carbon_morgan_19,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 19 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),139
+struct_carbon_morgan_20,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 20 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),140
+struct_carbon_morgan_21,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 21 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),141
+struct_carbon_morgan_22,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 22 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),142
+struct_carbon_morgan_23,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 23 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),143
+struct_carbon_morgan_24,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 24 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),144
+struct_carbon_morgan_25,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 25 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),145
+struct_carbon_morgan_26,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 26 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),146
+struct_carbon_morgan_27,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 27 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),147
+struct_carbon_morgan_28,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 28 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),148
+struct_carbon_morgan_29,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 29 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),149
+struct_carbon_morgan_30,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 30 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),150
+struct_carbon_morgan_31,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 31 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),151
+struct_carbon_morgan_32,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 32 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),152
+struct_carbon_morgan_33,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 33 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),153
+struct_carbon_morgan_34,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 34 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),154
+struct_carbon_morgan_35,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 35 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),155
+struct_carbon_morgan_36,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 36 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),156
+struct_carbon_morgan_37,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 37 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),157
+struct_carbon_morgan_38,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 38 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),158
+struct_carbon_morgan_39,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 39 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),159
+struct_carbon_morgan_40,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 40 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),160
+struct_carbon_morgan_41,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 41 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),161
+struct_carbon_morgan_42,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 42 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),162
+struct_carbon_morgan_43,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 43 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),163
+struct_carbon_morgan_44,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 44 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),164
+struct_carbon_morgan_45,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 45 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),165
+struct_carbon_morgan_46,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 46 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),166
+struct_carbon_morgan_47,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 47 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),167
+struct_carbon_morgan_48,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 48 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),168
+struct_carbon_morgan_49,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 49 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),169
+struct_carbon_morgan_50,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 50 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),170
+struct_carbon_morgan_51,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 51 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),171
+struct_carbon_morgan_52,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 52 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),172
+struct_carbon_morgan_53,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 53 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),173
+struct_carbon_morgan_54,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 54 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),174
+struct_carbon_morgan_55,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 55 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),175
+struct_carbon_morgan_56,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 56 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),176
+struct_carbon_morgan_57,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 57 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),177
+struct_carbon_morgan_58,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 58 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),178
+struct_carbon_morgan_59,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 59 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),179
+struct_carbon_morgan_60,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 60 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),180
+struct_carbon_morgan_61,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 61 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),181
+struct_carbon_morgan_62,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 62 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),182
+struct_carbon_morgan_63,Morgan 指纹,碳源分子 Morgan 指纹（半径2、64位）第 63 位的碳原子摩尔加权平均,0–1,缺失留空（NaN）；进入建模的行要求全部投料可解析（结构完整为准入条件）,scripts/structure_features.py features_for(),183

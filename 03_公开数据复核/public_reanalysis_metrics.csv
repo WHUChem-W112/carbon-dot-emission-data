@@ -1,0 +1,5 @@
+split,input_set,n_records,n_sources,r2_mean,r2_sd,mae_nm_mean,mae_nm_sd
+"Random 20% holdout, 10 seeds",All available inputs,423,169,0.6411822505049208,0.10360215422804613,20.66505476349749,1.838968942242729
+"Random 20% holdout, 10 seeds",Synthesis-time inputs,423,169,0.5798929026996994,0.11245228388610265,23.171966225871262,2.814318235685313
+DOI-grouped 5-fold OOF,All available inputs,423,169,0.3590505932293774,,32.75195320860994,
+DOI-grouped 5-fold OOF,Synthesis-time inputs,423,169,0.25124413112959976,,35.149268729049055,
