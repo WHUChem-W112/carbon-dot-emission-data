@@ -25,7 +25,7 @@ def aggregate(items,columns):
     return output
 
 def run(root):
-    folder=root/'09_模型敏感性'; schema=pd.read_csv(root/'01_文献数据与特征/training_data_1096_183.csv',nrows=0)
+    folder=root/'05_sensitivity_analysis'; schema=pd.read_csv(root/'01_literature_data/training_data_1096_183.csv',nrows=0)
     cols=[k for k in schema if k.startswith(('struct_carbon_mean_','struct_carbon_max_','struct_carbon_std_','struct_carbon_morgan_'))]
     for cohort,key in [('literature','row_id'),('laboratory','sample')]:
         output=[]

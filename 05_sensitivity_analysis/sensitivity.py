@@ -21,7 +21,7 @@ def stats(y,p):
     return dict(n=len(y),mae=mean_absolute_error(y,p),medae=median_absolute_error(y,p),rmse=root_mean_squared_error(y,p),r2=r2_score(y,p))
 
 def run(d):
-    out=d/'09_模型敏感性';models=d/'07_跨来源模型比较';lab=d/'08_统一实验'
+    out=d/'05_sensitivity_analysis';models=d/'03_model_comparison';lab=d/'04_experimental_spectra'
     train=pd.read_csv(next(d.rglob('training_data_1096_183.csv'))).set_index('row_id');cols=train.columns[3:].tolist();assert len(cols)==183
     X=train[cols]; y=train.target_nm; existing=pd.read_csv(models/'model_oof.csv').set_index('row_id').loc[X.index]; folds=existing.fold
     measured=pd.read_csv(lab/'samples.csv').set_index('sample');L=pd.read_csv(lab/'model_inputs.csv').set_index('sample').loc[measured.index,cols]

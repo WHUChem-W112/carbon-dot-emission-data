@@ -1,9 +1,9 @@
-"""Run from the revision data directory: evaluate.py DATA_ROOT. All splits use saved fold IDs."""
+"""Run from the supplementary data directory: evaluate.py DATA_ROOT. All splits use saved fold IDs."""
 from pathlib import Path
 import sys, warnings, json
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import Ridge
+from grouped_ridge import run as nested_ridge
 from sklearn.svm import SVR
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, median_absolute_error, r2_score
@@ -22,15 +22,16 @@ def scale(X,fit):
 def cb(n):return CatBoostRegressor(n_estimators=n,random_state=42,verbose=False,loss_function='RMSE',allow_writing_files=False,thread_count=4)
 
 def run(root):
-    out=root/'07_跨来源模型比较';out.mkdir(exist_ok=True)
-    t=pd.read_csv(root/'01_文献数据与特征/training_data_1096_183.csv');cols=t.columns[4:].tolist();assert len(cols)==183
+    out=root/'03_model_comparison';out.mkdir(exist_ok=True)
+    t=pd.read_csv(root/'01_literature_data/training_data_1096_183.csv');cols=t.columns[4:].tolist();assert len(cols)==183
     ref=pd.read_csv(out/'reference_grouped_oof.csv').set_index('row_id').loc[t.row_id]; folds=ref.fold.to_numpy();y=t.target_nm.to_numpy();X=t[cols].to_numpy(float)
-    pred={}; models={'Ridge':lambda:Ridge(alpha=1),'SVR':lambda:SVR(C=1,epsilon=.1,kernel='rbf'),
+    ridge_pred, ridge_folds = nested_ridge(root, out)
+    pred={'Ridge (grouped CV)': ridge_pred}; models={'SVR':lambda:SVR(C=1,epsilon=.1,kernel='rbf'),
         'Random Forest':lambda:RandomForestRegressor(n_estimators=300,random_state=42,n_jobs=4),
         'LightGBM':lambda:LGBMRegressor(n_estimators=100,random_state=42,verbosity=-1,n_jobs=4),
         'XGBoost':lambda:XGBRegressor(n_estimators=100,random_state=42,n_jobs=4,objective='reg:squarederror'),
         **{f'CatBoost {n}':lambda n=n:cb(n) for n in (100,300,500)}}
-    foldstats=[]; metrics=lambda a,b: dict(MAE=mean_absolute_error(a,b),MedAE=median_absolute_error(a,b),RMSE=mean_squared_error(a,b)**.5,R2=r2_score(a,b))
+    foldstats=list(ridge_folds); metrics=lambda a,b: dict(MAE=mean_absolute_error(a,b),MedAE=median_absolute_error(a,b),RMSE=mean_squared_error(a,b)**.5,R2=r2_score(a,b))
     for name,factory in models.items():
         p=np.empty(len(t))
         for k in range(5):
@@ -52,7 +53,7 @@ def run(root):
         table.append(dict(feature=col,mean_abs_shap=np.mean(abs(phi[:,i])),rho_value_shap=rho))
     ranked=pd.DataFrame(table).sort_values('mean_abs_shap',ascending=False);ranked.to_csv(out/'shap_summary.csv',index=False);print(ranked.head(15).to_string(index=False),flush=True)
     ext=pd.read_csv(out/'external_mapped_417.csv'); external=ext.loc[~ext.paper_id.str.strip().str.lower().isin(t.paper_id.str.strip().str.lower())].copy();external['pred_nm']=model.predict((external[cols].to_numpy()-m)/s);external['in_window']=external.target_nm.between(440,630);external[['row_id','paper_id','target_nm','pred_nm','in_window']].to_csv(out/'external_predictions.csv',index=False);win=external[external.in_window];print('External all mapped',len(external),'window',len(win),metrics(win.target_nm,win.pred_nm),flush=True)
-    dx=pd.read_csv(root/'08_统一实验/model_inputs.csv'); px=model.predict((dx[cols].to_numpy()-m)/s); pd.DataFrame({'F':dx.F,'sample':dx['sample'],'predicted':px}).to_csv(out/'laboratory_predictions.csv',index=False)
+    dx=pd.read_csv(root/'04_experimental_spectra/model_inputs.csv'); px=model.predict((dx[cols].to_numpy()-m)/s); pd.DataFrame({'F':dx.F,'sample':dx['sample'],'predicted':px}).to_csv(out/'laboratory_predictions.csv',index=False)
     key=['paper_id','sample_id'];pair=t.groupby(key,dropna=False).size();multi=t.merge(pair[pair>1].rename('k'),on=key);by=multi.groupby(key,dropna=False); samex=sum(len(v[cols].drop_duplicates())==1 for _,v in by); repeatxy=[]
     for kk,v in by:
         zz=v.groupby(cols,dropna=False,sort=False).target_nm.agg(['size','nunique']);repeatxy.append((kk,any(zz['nunique']>1),len(v.target_nm.unique())>1))
