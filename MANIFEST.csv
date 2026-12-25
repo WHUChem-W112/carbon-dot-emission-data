@@ -17,6 +17,11 @@ relative_path,format,data_rows,columns,purpose,sha256
 02_benchmark_and_pca/random_holdout_band_errors.csv,csv,7,5,Primary model evaluation and summary,79d3c5607657255e260f806d6b47cd4be71aa71432100925484c4d8f305af8f9
 02_benchmark_and_pca/random_holdout_metrics_by_seed.csv,csv,5,21,Primary model evaluation and summary,ee45e9137f9a299ee179300cf773f035077e74b598f4e60543a62248c06f101c
 02_benchmark_and_pca/reproduce_public_reanalysis.py,py,,,Public benchmark and chemical space,ec4f809b36a34baf54f3794bc0130405ac17e7f4db0e33c2d44856ea57441be2
+03_model_comparison/ad_diagnostics.csv,csv,1,13,"Distance and error association, long-wavelength cases and ridge residuals",9427c2a4b0719f8052eea06848d6aed3c68cd82a9b39404efd566386e4537fa9
+03_model_comparison/ad_predictions.csv,csv,1096,12,"Held-out distances, domain flags and predictions",c49692bfca4c83450a40bb5a2a9f5d10879ef380fec73bf1ee9988a8d634f8dd
+03_model_comparison/ad_summary.csv,csv,13,8,Errors by input distance and predicted wavelength,741b1afa7d22369919332f90dfd2b19f57be79d2d7c411855a8e60d5a4fa4ccb
+03_model_comparison/ad_thresholds.csv,csv,6,6,Training-only distance thresholds by fold and for the full dataset,f6ed0febf3c45efd6c02ef224757071d30b94086587409e9a85623e613bc17c7
+03_model_comparison/applicability.py,py,,,Reproduce Table S13 and the ridge error diagnostic,889a1da84c8c8ba26e743cd8014fc2302fb27d92c1e32d3479a24aceed0319fe
 03_model_comparison/evaluate.py,py,,,"Model comparison, external prediction, and feature attribution",46c9f498d1b549649d1b3008e5ceb6fad1db54a8f05f420eeb1c3302facd5671
 03_model_comparison/external_mapped_417.csv,csv,417,205,"Model comparison, external prediction, and feature attribution",16840d098c328577126750d9ebd2d9ceacc1b959570af9750e69f26a04daf778
 03_model_comparison/external_mapping_audit.csv,csv,423,12,"Model comparison, external prediction, and feature attribution",4f3b415cce3d187639f0cf6758c7801131e00f2c99916b50bbd45329b6289a49
@@ -192,4 +197,5 @@ relative_path,format,data_rows,columns,purpose,sha256
 05_sensitivity_analysis/rebuild_blocks.py,py,,,Sensitivity analyses,437084725ead53aa64eeb0cdabc7a8aefcac4871882b28b7c20b794f3783de10
 05_sensitivity_analysis/sensitivity.py,py,,,Sensitivity analyses,43af41b7c176cff9c8a5cb9b97dd703aa1a8bd9b94a3263e44a3179da387bd92
 05_sensitivity_analysis/source_predictions.csv,csv,1096,6,Sensitivity analyses,25b30207486cc389b2779d4a8f538c17189b387f45d6f82c9c984cccfeb07109
-LICENSE,txt,,,License for eligible original code and data,ffb40f1d86963fd33af62ee668305826555dff810c2f6198be58d39552f7c904
+LICENSE,txt,,,Apache License 2.0 for original code,cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+LICENSE-DATA,txt,,,CC BY 4.0 for original data,9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411

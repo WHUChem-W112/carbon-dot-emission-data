@@ -6,7 +6,7 @@ Hao Cui, Ping Zhang, and Xiao-Feng Guo
 
 College of Chemistry and Molecular Sciences, Wuhan University, Wuhan 430072, China
 
-[Version 1.0.1](https://github.com/WHUChem-W112/carbon-dot-emission-data/tree/v1.0.1) contains the results for 1,096 measurements from 778 papers and 25 laboratory formulations (31 specimens). A separate benchmark uses 423 records from 169 sources published by Duman et al. The two datasets are evaluated separately.
+[Version 1.0.2](https://github.com/WHUChem-W112/carbon-dot-emission-data/tree/v1.0.2) contains the results for 1,096 measurements from 778 papers and 25 laboratory formulations (31 specimens). A separate benchmark uses 423 records from 169 sources published by Duman et al. The two datasets are evaluated separately.
 
 ## Reproduce Figure 3 and Table S4
 
@@ -39,7 +39,7 @@ The reanalysis writes the summary, metrics, ablation table, and record-level pre
 | --- | --- |
 | `01_literature_data/` | Feature matrix, 183 feature definitions, publication years, and a public index of evidence locations. Consult the source papers for the original passages. |
 | `02_benchmark_and_pca/` | Public benchmark reanalysis, chemical space projection, and evaluation of the 1,096-record literature dataset. |
-| `03_model_comparison/` | Saved folds, model comparisons, ridge regression with grouped inner validation, external predictions, and SHAP contributions. |
+| `03_model_comparison/` | Saved folds, model comparisons, input-space diagnostics, ridge regression with grouped inner validation, external predictions, and SHAP contributions. |
 | `04_experimental_spectra/` | Formulation and specimen tables, instrument exports, pointwise spectra, and Figure S1. |
 | `05_sensitivity_analysis/` | Tree count, solvent representation, band-specific errors, and apparent bandwidths. |
 
@@ -53,8 +53,22 @@ python 05_sensitivity_analysis/rebuild_blocks.py .
 python 05_sensitivity_analysis/sensitivity.py .
 ```
 
+## Reproduce Table S13 and the ridge error analysis
+
+From the root of an extracted working copy, run:
+
+    python 03_model_comparison/applicability.py .
+
+The script reads the 183 presynthesis features and saved publication-grouped predictions. It does not fit a regression model. The predicted-wavelength strata use the 100-tree model's out-of-fold predictions, not observed peaks. The 440–630 nm interval includes both endpoints. Each fold uses only its training publications to define distances and their 95th percentile. Within each training publication only the closest record contributes. Training queries exclude the entire source paper.
+
+The files in 03_model_comparison/ include ad_predictions.csv (one row per held-out record), ad_thresholds.csv (zero-based training folds and the full-data threshold), ad_summary.csv (Table S13 plus finer wavelength bins), and ad_diagnostics.csv (descriptive Spearman correlation, long-wavelength counts and the largest ridge residual's share of total squared error). Distances are unitless; wavelengths and absolute errors are in nm. The three groupings in Table S13 overlap and should not be summed.
+
+For a new formulation, use fit_domain on the full 183-column literature feature matrix with the corresponding paper identifiers, then use score_domain with the same ordered features for the new formulation. The input screen does not require its emission wavelength. The distance cutoff is exploratory, not an error bound.
+
 ## License and citation
 
-The [MITNC-1.0 license](LICENSE) applies only to original code and data that the authors have the right to license. It does not apply to third-party publications or quotations, the benchmark data from Duman et al., or third-party software. Those materials retain their respective rights and terms. See the [license source](https://github.com/the-shop/mitnc/blob/main/LICENSE).
+Copyright © 2026 the respective rights holders. Original analysis code is licensed under the [Apache License 2.0](LICENSE) (Apache-2.0). Original data, including the authors' experimental spectra, feature compilations, and analysis results, are licensed under [Creative Commons Attribution 4.0 International](LICENSE-DATA) (CC BY 4.0) to the extent the authors hold rights in them.
 
-Please cite the title and authors above, version 1.0.1, and the version-specific repository URL. For work using the public benchmark, also cite Duman et al.
+For attribution, credit Hao Cui, Ping Zhang, and Xiao-Feng Guo, *Data-Driven Prediction of Carbon Dot Photoluminescence: Presynthesis Descriptors, Cross-Source Generalization, and Applicability Domain*, [version 1.0.2](https://github.com/WHUChem-W112/carbon-dot-emission-data/tree/v1.0.2), link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and indicate any changes. The manuscript, Supporting Information text, third-party publications and excerpts, the source data of Duman et al., and third-party software are not licensed under these grants. Their respective terms apply.
+
+For work using the public benchmark, also cite Duman et al.

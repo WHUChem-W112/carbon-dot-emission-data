@@ -1,0 +1,2 @@
+n,k,training_quantile,spearman_ratio_abs_error,observed_gt630,gt630_predicted_in_window,gt630_inside_ad,ridge_max_error_row,ridge_measured_nm,ridge_predicted_nm,ridge_fraction_sse,ridge_rmse_nm,ridge_r2
+1096,5,0.95,0.13837633947183295,69,56,63,10.1016/j.cj.2024.06.014#01,471.0,3719.907166843273,0.5967690752504017,127.03660244838655,-1.3994067656098736
